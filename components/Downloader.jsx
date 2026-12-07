@@ -6,12 +6,30 @@ import DownloadProgress from "./DownloadProgress";
 import FormatSelector from "./FormatSelector";
 import VideoPreview from "./VideoPreview";
 
-function isYouTubeMusicUrl(value) {
+const YOUTUBE_HOSTS = new Set([
+	"youtube.com",
+	"www.youtube.com",
+	"m.youtube.com",
+	"music.youtube.com",
+	"youtu.be",
+	"youtube-nocookie.com",
+	"www.youtube-nocookie.com",
+]);
+
+function getHostname(value) {
 	try {
-		return new URL(value).hostname.toLowerCase().replace(/\.$/, "") === "music.youtube.com";
+		return new URL(value).hostname.toLowerCase().replace(/\.$/, "");
 	} catch {
-		return false;
+		return "";
 	}
+}
+
+function isYouTubeMusicUrl(value) {
+	return getHostname(value) === "music.youtube.com";
+}
+
+function isYouTubeUrl(value) {
+	return YOUTUBE_HOSTS.has(getHostname(value));
 }
 
 const PREFERENCES_KEY = "clipster-download-preferences-v1";
@@ -89,14 +107,20 @@ export default function Downloader() {
 
 	function handleUrlChange(value) {
 		setUrl(value);
+		setError("");
+		setVideo(null);
 		if (isYouTubeMusicUrl(value)) updatePreferences({ type: "audio" });
 	}
 
 	async function fetchInfo(event) {
 		event.preventDefault();
-		if (audioOnly) updatePreferences({ type: "audio" });
 		setError("");
 		setVideo(null);
+		if (!isYouTubeUrl(url)) {
+			setError("Enter a YouTube or YouTube Music link.");
+			return;
+		}
+		if (audioOnly) updatePreferences({ type: "audio" });
 		setLoading(true);
 		try {
 			const response = await fetch("/api/info", {

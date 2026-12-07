@@ -36,6 +36,7 @@ export async function POST(request) {
 			error.message === "This URL does not resolve to a public IP address." ||
 			error.message === "Local and private network URLs are not allowed." ||
 			error.message === "Only public HTTP and HTTPS video URLs are supported." ||
+			error.message === "Only YouTube and YouTube Music URLs are supported." ||
 			error.message === "Enter a valid video URL."
 				? error.message
 				: error.message?.includes("ENOENT")

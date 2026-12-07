@@ -29,7 +29,7 @@ Download format and quality choices are saved in browser local storage and resto
 
 ## Network and usage notes
 
-URLs must use HTTP or HTTPS and resolve exclusively to public IP addresses. This DNS check helps prevent local/private-network URL access, but deployments exposed to untrusted users should also enforce outbound network restrictions at the host/container firewall (including protection against DNS rebinding and redirects performed by remote media services). Do not expose this service publicly without appropriate rate limiting and infrastructure-level egress controls.
+Only YouTube and YouTube Music hostnames are accepted. URLs must use HTTP or HTTPS and resolve exclusively to public IP addresses. This DNS check helps prevent local/private-network URL access, but deployments exposed to untrusted users should also enforce outbound network restrictions at the host/container firewall (including protection against DNS rebinding and redirects performed by remote media services). Do not expose this service publicly without appropriate rate limiting and infrastructure-level egress controls.
 
 Only download content you have permission to use and follow the relevant websites' terms.
 
