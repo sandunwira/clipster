@@ -8,7 +8,7 @@ A minimal web interface for downloading video or audio with [yt-dlp](https://git
 - `yt-dlp` installed and available on `PATH`
 - FFmpeg available on `PATH` for audio extraction and merging formats
 
-Set `YT_DLP_PATH` if the yt-dlp executable is not on `PATH`.
+Set `YT_DLP_PATH` if the yt-dlp executable is not on `PATH`. If FFmpeg is installed outside `PATH`, set `FFMPEG_LOCATION` to its executable or directory.
 
 ## Run locally
 
